@@ -1,0 +1,767 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+% These are recommended to typeset algorithms but not required. See the subsubsection on algorithms. Remove them if you don't have algorithms in your paper.
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables
+\usepackage{booktabs}
+
+%
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+%自己加的
+\usepackage{tabularx} 
+\usepackage{multirow} 
+\usepackage{amsmath}
+
+% DISALLOWED PACKAGES
+% \usepackage{authblk} -- This package is specifically forbidden
+% \usepackage{balance} -- This package is specifically forbidden
+% \usepackage{CJK} -- This package is specifically forbidden
+% \usepackage{float} -- This package is specifically forbidden
+% \usepackage{flushend} -- This package is specifically forbidden
+% \usepackage{fullpage} -- This package is specifically forbidden
+% \usepackage{geometry} -- This package is specifically forbidden
+% \usepackage{hyperref} -- This package is specifically forbidden
+% \usepackage{navigator} -- This package is specifically forbidden
+% (or any other package that embeds links such as navigator or hyperref)
+% \usepackage{indentfirst} -- This package is specifically forbidden
+% \usepackage{layout} -- This package is specifically forbidden
+% \usepackage{multicol} -- This package is specifically forbidden
+% \usepackage{nameref} -- This package is specifically forbidden
+% \usepackage{savetrees} -- This package is specifically forbidden
+% \usepackage{setspace} -- This package is specifically forbidden
+% \usepackage{stfloats} -- This package is specifically forbidden
+% \usepackage{tabu} -- This package is specifically forbidden
+% \usepackage{titlesec} -- This package is specifically forbidden
+% \usepackage{tocbibind} -- This package is specifically forbidden
+% \usepackage{ulem} -- This package is specifically forbidden
+% \usepackage{wrapfig} -- This package is specifically forbidden
+% DISALLOWED COMMANDS
+% \nocopyright -- Your paper will not be published if you use this command
+% \addtolength -- This command may not be used
+% \balance -- This command may not be used
+% \baselinestretch -- Your paper will not be published if you use this command
+% \clearpage -- No page breaks of any kind may be used for the final version of your paper
+% \columnsep -- This command may not be used
+% \newpage -- No page breaks of any kind may be used for the final version of your paper
+% \pagebreak -- No page breaks of any kind may be used for the final version of your paper
+% \pagestyle -- This command may not be used
+% \tiny -- This is not an acceptable font size.
+% \vspace{- -- No negative value may be used in proximity of a caption, figure, table, section, subsection, subsubsection, or reference
+% \vskip{- -- No negative value may be used to alter spacing above or below a caption, figure, table, section, subsection, subsubsection, or reference
+
+\setcounter{secnumdepth}{2} %May be changed to 1 or 2 if section numbers are desired.
+
+% The file aaai2027.sty is the style file for AAAI Press
+% proceedings, working notes, and technical reports.
+%
+
+% Title
+
+% Your title must be in mixed case, not sentence case.
+% That means all verbs (including short verbs like be, is, using,and go),
+% nouns, adverbs, adjectives should be capitalized, including both words in hyphenated terms, while
+% articles, conjunctions, and prepositions are lower case unless they
+% directly follow a colon or long dash
+\title{Prompt-Enhanced Unsupervised Cross-Modal Hashing}
+\author{
+    %Authors
+    % All authors must be in the same font size and format.
+    Written by AAAI Press Staff\textsuperscript{\rm 1}\thanks{With help from the AAAI Publications Committee.}\\
+    AAAI Style Contributions by Peter Patel Schneider,
+    Sunil Issar,\\
+    J. Scott Penberthy,
+    George Ferguson,
+    Hans Guesgen,
+    Francisco Cruz\equalcontrib\corresponding,
+    Marc Pujol-Gonzalez\equalcontrib\corresponding
+}
+\affiliations{
+    %Afiliations
+    \textsuperscript{\rm 1}Association for the Advancement of Artificial Intelligence\\
+    % If you have multiple authors and multiple affiliations
+    % use superscripts in text and roman font to identify them.
+    % For example,
+
+    % Sunil Issar\textsuperscript{\rm 2},
+    % J. Scott Penberthy\textsuperscript{\rm 3},
+    % George Ferguson\textsuperscript{\rm 4}\corresponding,
+    % Hans Guesgen\textsuperscript{\rm 5}
+    % Note that the comma should be placed after the superscript
+
+    1101 Pennsylvania Ave, NW Suite 300\\
+    Washington, DC 20004 USA\\
+    % email address must be in roman text type, not monospace or sans serif
+    proceedings-questions@aaai.org
+%
+% See more examples next
+}
+
+%Example, Single Author, ->> remove \iffalse,\fi and place them surrounding AAAI title to use it
+\iffalse
+\title{My Publication Title --- Single Author}
+\author {
+    Author Name
+}
+\affiliations{
+    Affiliation\\
+    Affiliation Line 2\\
+    name@example.com
+}
+\fi
+
+\iffalse
+%Example, Multiple Authors, ->> remove \iffalse,\fi and place them surrounding AAAI title to use it
+\title{My Publication Title --- Multiple Authors}
+\author {
+    % Authors
+    First Author Name\textsuperscript{\rm 1,\rm 2}\equalcontrib,
+    Second Author Name\textsuperscript{\rm 2}\equalcontrib,
+    Third Author Name\textsuperscript{\rm 1}\corresponding
+}
+\affiliations {
+    % Affiliations
+    \textsuperscript{\rm 1}Affiliation 1\\
+    \textsuperscript{\rm 2}Affiliation 2\\
+    firstAuthor@affiliation1.com, secondAuthor@affilation2.com, thirdAuthor@affiliation1.com
+}
+\fi
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Cross-modal hashing projects heterogeneous modalities into a unified binary space for efficient retrieval with low storage cost. In the unsupervised setting, the absence of annotations makes cross-modal correspondence highly vulnerable to noisy textual descriptions, while the discretization from continuous representations to binary codes may further degrade retrieval performance. To alleviate these issues, we propose \textbf{P}rompt-\textbf{E}nhanced \textbf{U}nsupervised \textbf{C}ross-Modal \textbf{H}ashing (\textbf{PEUCH}). Specifically, PEUCH addresses unsupervised cross-modal hashing in two stages: \textbf{(1) for feature learning}, it mines visually grounded concepts from paired multimodal data to construct pseudo-label-guided prompts, which guide the joint fine-tuning of later image and text encoder layers for discriminative representation learning. The refined cross-modal features are then selectively filtered and fused through a gated SSM module. \textbf{(2) for hash learning}, it employs a dual-level alignment objective to improve both global cross-modal consistency and local alignment with the prompt representation, and introduces a pseudo-class-wise hash loss that incorporates a pseudo-class prior matrix into hash optimization for more compact binary codes. Experiments on four public benchmarks demonstrate the effectiveness of the proposed method.
+\end{abstract}
+
+\section{Introduction}
+With the rapid proliferation of social media platforms, multimodal data have been growing explosively, making cross-modal retrieval an important research topic with broad application potential~\cite{multimedia1,multimedia2}. However, substantial discrepancies across modalities in representational forms and statistical distributions make semantic alignment difficult, which poses significant challenges to both methodological design and practical deployment. Cross-modal hashing (CMH) aims to learn shared hashing mappings that project heterogeneous modalities into a unified binary space, namely the Hamming space~\cite{HaMing}, where semantically related cross-modal samples are encoded with nearby hash codes. Compared with Visual Semantic Embedding (VSE) retrieval~\cite{vse3,vse4}, binary hash codes require much lower storage cost and enable efficient Hamming distance computation and indexing through bitwise operations, which is particularly suitable for large-scale retrieval~\cite{DIMCH}. Existing CMH methods generally consist of two stages: feature learning and hash learning. Feature learning focuses on extracting discriminative modality representations and establishing cross-modal consistency, while hash learning further transforms the aligned continuous representations into compact binary codes for efficient matching. Although considerable progress has been made, current unsupervised CMH methods still face two major challenges.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/1.pdf}
+  \caption{Comparison between conventional cross-modal hashing and PEUCH. (1) PEUCH distills visually relevant concepts from raw text for prompt-enhanced representation learning. (2) The final layers of both encoders are selectively fine-tuned.}
+  \label{fig:1}
+\end{figure*}
+
+\textbf{Q1 (Feature learning): How can discriminative features be learned and heterogeneous modalities be effectively aligned in the unsupervised setting?} Noise interference and weak cross-modal associations make feature learning particularly challenging in unsupervised CMH. Without supervisory annotations, the model cannot directly determine which cross-modal samples should be pulled together or pushed apart~\cite{CMH1}. As illustrated in Figure~\ref{fig:1}, conventional methods usually learn from raw paired modalities and thus rely on heuristic similarity construction or contrastive sampling to approximate semantic correspondence. However, many approximately similar yet retrieval-irrelevant samples introduce noisy relations, resulting in impure positive/negative pairs and distorted neighborhood structures. Meanwhile, heterogeneous modalities often exhibit different information densities, which weakens the discriminability of learned features and destabilizes cross-modal alignment. 
+
+\textbf{Q2 (Hash learning): How can high-quality discrete codes be learned while maintaining cross-modal consistency?} Existing CMH methods improve hash learning mainly through pairwise and multiwise objectives. Pairwise methods, such as UCCH~\cite{UCCH}, enhance contrastive hashing by optimizing sample relations during binary learning. Multiwise methods, such as ROCMH~\cite{ROCMH}, further model list-level ranking consistency to better match retrieval metrics. However, although continuous features can be aligned in a shared space, final retrieval is still performed with discrete binary codes in the Hamming space for matching. The non-differentiable binarization and quantization gap may distort the semantic structure learned in the continuous embedding space, reducing the compactness of similar samples and the separability of dissimilar ones in the hash space, thereby degrading retrieval accuracy and reliability.
+
+
+
+To address the above issues, we propose Prompt-Enhanced Unsupervised Cross-Modal Hashing (PEUCH). \textbf{(1) For the first question,} RSH models semantic information and sample uncertainty through Double Feature Representation (DFR)~\cite{RSH}, while RFCMH calibrates noisy supervision using Fuzzy Admissibility Refinement (FAR)~\cite{RFCMH}. Both methods require annotated labels. PEUCH mines visually grounded concepts from unlabeled multimodal pairs to construct pseudo-label-guided prompts and injects them into the text branch, jointly fine-tuning the later layers of the image and text encoders to learn discriminative cross-modal features. \textbf{(2) For the second question,} IDGH enriches intra-class diversity through Distribution-aware Adaptive Generation (DAG)~\cite{IDGH}, while DDSPH sharpens class boundaries using a structure-guided proxy discrimination loss~\cite{DDSPH}. Both methods rely on label-derived class structures. PEUCH reuses the pseudo-class prior matrix $S_{ij}$ constructed from the feature-learning pseudo-labels within a pseudo-class-wise hash loss, thereby transferring the semantic structure learned during feature learning into the Hamming space to produce compact and discriminative binary codes. Our main contributions are summarized as follows:
+
+
+\begin{itemize}
+    \item We propose PEUCH, an unsupervised cross-modal hashing framework that uses pseudo-label-guided prompts to jointly fine-tune later encoder layers and learn discriminative representations from unlabeled multimodal data.
+
+    \item We introduce a pseudo-class-wise hash loss that transfers the pseudo-class relationships established during feature learning into hash optimization, encouraging semantically related samples to form compact structures in the hash space, thereby improving binary code quality.
+
+\end{itemize}
+\section{Related Work}
+\subsection{Supervised Cross-Modal Hashing}
+Supervised cross-modal hashing aims to learn compact binary codes for different modalities under the guidance of semantic labels, so that cross-modal similarity can be preserved for efficient retrieval~\cite{CMH2}. Existing methods have gradually evolved from coarse label-guided similarity preservation to finer-grained alignment and more discriminative hash optimization. Early work such as DADH~\cite{DADH} improves cross-modal consistency through adversarial learning and discrete hash optimization. MITH~\cite{MITH} develops a unified Transformer-based framework for modeling multi-granularity cross-modal interactions and alignment. DSPH~\cite{DSPH} further enhances supervised hashing by introducing proxy-based relation modeling to capture finer semantic correlations among multi-label samples. DDBH~\cite{DDBH} further improves the discriminability of learned hash codes by combining metric learning objectives with class-wise regularization. Although these methods achieve strong retrieval performance under supervised settings, they fundamentally rely on human-annotated labels, which limits their applicability in scenarios where labels are unavailable or expensive to obtain.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/2.pdf}
+  \caption{Overview of our method. Given an unlabeled image-text pair, the framework proceeds in three stages: (1) mining visually consistent concepts to construct pseudo-labels and prompt text, (2) refining textual representations and performing selective cross-modal fusion via gated state-space modeling, and (3) learning compact binary codes through hash optimization.}
+  \label{fig:main}
+\end{figure*}
+\subsection{Unsupervised Cross-Modal Hashing}
+Unsupervised cross-modal hashing aims to learn compact binary codes without relying on human-annotated labels. Early work such as CMFH~\cite{CMFH} learns a shared latent representation from paired modalities to generate unified hash codes. UCHSTM~\cite{UCHSTM} focuses on improving the quality of pseudo supervision by exploiting richer textual semantic relations and progressively correcting noisy similarity estimation. VTM-UCH~\cite{VTM-UCH} further strengthens unsupervised hashing through enhanced vision-language interaction and more structured similarity constraints in the hash space. More recently, ENHash~\cite{ENHash} introduces an Error Notebook strategy that incrementally summarizes global clustering knowledge, identifies incorrectly predicted hash codes, and refines hard samples through a multi-cluster boundary loss for fine-grained hash learning. Despite these advances, supervision still relies on mined similarities, pseudo-labels, or clustering estimates, whose errors may hinder accurate cross-modal alignment.
+
+\subsection{Prompt Learning for Cross-Modal Hashing}
+Prompt learning was first introduced in natural language processing (NLP)~\cite{NLP}, where prompts are used to activate task-relevant knowledge from pretrained vision-language models (e.g., CLIP)~\cite{CLIP}. Recently, this idea has been introduced into cross-modal hashing to enhance cross-modal interaction between different modalities. Under supervised settings, VTPH~\cite{VTPH} formulates cross-modal retrieval within a prompt optimization framework and improves semantic alignment by designing modality-specific prompts. PromptHash~\cite{promptHash} further extends this line by combining prompt-based text enhancement with affinity modeling and feature fusion, showing that prompts can improve cross-modal retrieval performance. Despite these advances, existing prompt-based cross-modal hashing methods still rely heavily on label supervision. How to construct reliable and retrieval-relevant prompts and maintain stable cross-modal alignment without manual annotations remains insufficiently explored in unsupervised settings.
+
+
+\subsection{SSMs for Multimodal Learning}
+State Space Models (SSMs) have recently emerged as an important direction in deep sequence modeling due to their ability to capture long-range dependencies with linear computational complexity~\cite{SSM1}. Building upon this foundation, Mamba~\cite{mamba} further enhances the representational capacity of SSMs by introducing a new input-selective mechanism, which has facilitated its application to multimodal tasks. For example, VMamba~\cite{VMamba} applies Mamba to visual modeling and demonstrates its effectiveness in capturing global contextual information. AlignMamba~\cite{AlignMamba} explores its use for cross-modal alignment, while WaveMamba~\cite{WaveMamba} demonstrates the potential of Mamba-based multimodal fusion in RGB-infrared detection. Despite these advances, the potential of incorporating SSMs to reduce irrelevant interference during cross-modal feature interaction and fusion in unsupervised CMH remains unexplored under noisy conditions.
+
+
+\section{Method}
+\subsection{Problem Definition}
+\label{sec:PD}
+The proposed framework is shown in Figure~\ref{fig:main}. Let $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{N}$ denote the training set of $N$ paired image--text samples, where $x_i\in\mathbb{R}^{d_x}$ and $y_i\in\mathbb{R}^{d_y}$ denote the image and text modalities of the $i$-th pair, respectively. Let $M$ denote the mini-batch size, $d$ the shared embedding dimension, and $K$ the hash code length. We use $f$ to denote the shared feature embeddings, such as $f_i^{x}$ and $f_i^{y}$, $h$ to denote the continuous hash representations before quantization, such as $h_i^{x}$ and $h_i^{y}$, and $b$ to denote the final binary hash codes, such as $b_i^{x}$ and $b_i^{y}$. We employ a pre-trained vision-language model (VLM) to extract modality-specific features. Specifically,
+\begin{equation}
+\begin{aligned}
+z_i^x &= e^x(x_i), \qquad f_i^x = p^x(z_i^x), \\
+z_i^y &= e^y(y_i), \qquad f_i^y = p^y(z_i^y).
+\end{aligned}
+\end{equation}
+Here, $e^x(\cdot)$ and $e^y(\cdot)$ denote the image and text encoders of the pre-trained VLM, respectively, and $p^x(\cdot)$ and $p^y(\cdot)$ denote the corresponding projection layers. For an $L$-layer encoder, we freeze the first $L-2$ layers and fine-tune only the last two layers, namely the $(L-1)$-th and $L$-th layers, during training. The goal of hash learning is to project heterogeneous modalities into a unified $K$-bit Hamming space. Accordingly, the two modalities are first mapped to continuous hash representations, denoted by $h_i^{x}\in\mathbb{R}^{K}$ and $h_i^{y}\in\mathbb{R}^{K}$, and the final binary hash codes are obtained by $b_i^{x}=\mathrm{sign}(h_i^{x})\in\{-1,+1\}^{K}$ and $b_i^{y}=\mathrm{sign}(h_i^{y})\in\{-1,+1\}^{K}$. Retrieval is then performed in the Hamming space. Given two binary codes $b_i$ and $b_j$, their Hamming distance is computed as $d_H(b_i,b_j)=0.5 \times\left(K-b_i^{\top}b_j\right)$~\cite{AGAH}.
+
+\subsection{Visual Concept Candidate Mining} \label{sec:VCCM}
+To derive pseudo-semantic supervision from paired data, we mine a small set of visually relevant concepts from each text sample and use them to construct a pseudo-class prior matrix $S_{ij}$. For the $i$-th pair $(x_i,y_i)$, we first extract a candidate concept set $\mathcal{C}_i$ from the raw text $y_i$ by lightweight linguistic parsing, e.g., retaining noun phrases, nouns, and adjectives after stop-word removal and lemmatization. Each candidate concept $w\in\mathcal{C}_i$ is encoded by the same text branch and projected into the shared embedding space:
+\begin{equation}
+\tilde{f}(w)=p^y(e^y(w))\in\mathbb{R}^{d}.
+\end{equation}
+We then measure its visual relevance with respect to the paired image embedding $f_i^x$ using $\ell_2$-normalized cosine similarity:
+\begin{equation}
+\bar{f}_i^x=\frac{f^x_i}{||f^x_i||_2}, ~
+\bar{f}(w)=\frac{\tilde{f}^(w)}{||\tilde{f}^(w)||_2}, ~
+s_i(w)=\bar{f}_i^{x\top}\bar{f}(w).
+\end{equation}
+
+A larger score indicates that the candidate concept is more consistent with the visual content of $x_i$. Based on these scores, we retain the top-$k$ high-confidence concepts as pseudo-labels for subsequent prompt generation:
+\begin{equation}
+l_i=\mathrm{Top}\text{-}k(\mathcal{C}_i,s_i).
+\end{equation}
+To suppress noisy concepts, we further discard candidates with $s_i(w)<\delta$. If no candidate remains after filtering, the highest-scored concept is retained as a fallback. Within each mini-batch, we define $S\in[0,1]^{M\times M}$ within each mini-batch by the Jaccard overlap of pseudo-label sets:
+\begin{equation}
+\label{eq:6}
+S_{ij}=\frac{|l_i\cap l_j|}{|l_i\cup l_j|}.
+\end{equation}
+This formulation assigns larger affinity values to sample pairs sharing more pseudo concepts and provides soft pairwise supervision for the subsequent alignment and hash learning objectives. In practice, following DeepCluster's iterative pseudo-label updates~\cite{DeepCluster}, the pseudo-label sets $\{l_i\}$ are refreshed every $T=5$ epochs to reduce the impact of noisy concepts on learned representations in early training, and the pairwise pseudo-class prior $S_{ij}$ is computed online within each mini-batch according to Equation~(\ref{eq:6}).
+
+\subsection{Prompt-Guided Text Refinement}
+\label{sec:PGTR}
+We construct a prompt text to inject visually consistent semantic cues into text representation learning. Specifically, the selected pseudo concepts are inserted into a fixed prompt template to form a concise retrieval-oriented description:
+\begin{equation}
+p_i=\mathcal{T}(l_i),
+\end{equation}
+where $\mathcal{T}(\cdot)$ denotes a predefined template, such as ``a photo of $w_{i1},\dots,w_{im}$''. The prompt text is then fed into the same text branch as the raw description to obtain the prompt feature
+\begin{equation}
+f_i^p=p^y(e^y(p_i))\in\mathbb{R}^{d},
+\end{equation}
+To refine the original text representation $f_i^y$, we adaptively fuse it with the prompt feature $f_i^p$ through a lightweight gating mechanism~\cite{GMU}:
+\begin{equation}
+\alpha_i=\sigma\!\left(W_r[f_i^y;f_i^p]\right),\quad f_i^{pt}=\alpha_i\odot f_i^p+(1-\alpha_i)\odot f_i^y.
+\end{equation}
+where $\sigma(\cdot)$ is the sigmoid~\cite{han1995sigmoid}. The prompt feature provides foreground semantics, while the text feature preserves context, yielding a prompt-enhanced representation $f_i^{pt}$ for subsequent cross-modal hash learning.
+
+\subsection{Selective Cross-Modal Fusion}
+\label{sec:SCMF}
+To suppress cross-modal noise and enhance complementary semantics before hash projection, we introduce a selective cross-modal fusion module based on SSM filtering and fixed gating. Given $f_i^{x}$ and $f_i^{pt}$, the module performs filtering in a shared space and outputs binary-like continuous hash representations $h_i^{x}$ and $h_i^{pt}$. We first calibrate both modalities with the same feature transformation:
+\begin{equation}
+\tilde{f}_i^{*}=\mathrm{SiLU}\!\left(\mathrm{MLP}\!\left(\mathrm{GRN}(f_i^{*})\right)\right), \quad *\in\{x,pt\},
+\end{equation}
+The calibrated features are then concatenated to form a fused representation for joint filtering:
+\begin{equation}
+f_i^{\mathrm{fusion}}=\mathrm{Concat}\!\left(\tilde{f}_i^{x},\tilde{f}_i^{pt}\right).
+\end{equation}
+
+For feature normalization, we adopt a group-wise Global Response Normalization (GRN)~\cite{GRN}. Let $u\in\mathbb{R}^{d}$ be partitioned as $u=[u_1,\ldots,u_n]$, where each $u_j\in\mathbb{R}^{c}$ and $d=nc$. GRN is applied to each feature group as
+\begin{equation}
+\mathrm{GRN}(u)_j=\lambda\cdot\left(u_j\odot N_{u,j}\right)+u_j, \quad j=1,\ldots,n,
+\end{equation}
+where
+\begin{equation}
+N_{u,j}=\frac{G_{u,j}}{\frac{1}{n}\sum_{t=1}^{n}G_{u,t}+\epsilon}, \qquad G_{u,j}=\|u_j\|_2,
+\end{equation}
+where $n$ is the number of groups along the normalization dimension, $c$ is the group width, $\epsilon>0$ ensures numerical stability, and $\lambda$ is a tunable coefficient. We reshape $f_i^{\mathrm{fusion}}$ into a map $F_i$ and apply SSM-based filtering with multi-axis flipping~\cite{li2024mamband}. Let $\Omega=\{1,2,(1,2)\}$ be the flip-axis set. For each $\psi\in\Omega$, we compute
+\begin{equation}
+F_i^{\psi}=\mathrm{Flip}_{\psi}^{-1}\!\left(\mathrm{SSM}\!\left(\mathrm{Flip}_{\psi}(F_i)\right)\right),~~~ F_i\in\mathbb{R}^{2\times d}.
+\end{equation}
+The filtered representation is obtained by temperature-controlled fixed gated aggregation:
+\begin{equation}
+\theta_{\tau}=\sigma(\theta/\tau),\quad 
+F_i^{s}=\theta_{\tau}\frac{1}{|\Omega|}\sum_{\psi\in\Omega}F_i^{\psi}+(1-\theta_{\tau})F_i,
+\end{equation}
+where $\theta$ is a fixed gating scalar and $\tau$ is the temperature parameter. The filtered fused feature is then refined and split into two modality-specific branches:
+\begin{equation}
+\hat{f}_i^{x},\hat{f}_i^{pt}=\mathrm{Split}\!\left(\mathrm{MLP}(F_i^{s})\right),
+\end{equation}
+Finally, the two branches are mapped into the $K$-dimensional continuous hash space via modality-specific projections:
+\begin{equation}
+h_i^{x}=\tanh(\hat{f}_i^{x})\in\mathbb{R}^{K},~~~~
+h_i^{pt}=\tanh(\hat{f}_i^{pt})\in\mathbb{R}^{K}.
+\end{equation}
+The resulting $h_i^{x}$ and $h_i^{pt}$ serve as binary-like representations for the subsequent alignment and hash-learning  objectives.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=1\linewidth]{Figures/3.pdf}
+  \caption{Conceptual comparison of conventional point-wise quantization and the proposed pseudo-class-wise hash learning (PCHL). PCHL uses $S_{ij}$ to preserve underlying pseudo-class structure within the resulting shared Hamming space.}
+\label{fig:pchl}
+\end{figure}
+
+\subsection{Dual-Level Alignment Learning}
+\label{sec:DLAL}
+
+After obtaining the prompt feature $f_i^{p}$ and hash representations $h_i^{x}$ and $h_i^{pt}$, we conduct dual-level alignment to enhance cross-modal consistency. The global objective aligns the visual representation with the prompt-enhanced textual counterpart, while the local objective preserves fine-grained prompt semantics. To support local alignment, we map the prompt feature from the embedding space into the $K$-dimensional hash space through a lightweight head:
+\begin{equation}
+h_i^{p}=\tanh\!\left(\mathrm{MLP}_{\mathrm{proj}}(f_i^{p})\right)\in\mathbb{R}^{K},
+\end{equation}
+where $\mathrm{MLP}_{\mathrm{proj}}(\cdot):\mathbb{R}^{d}\rightarrow\mathbb{R}^{K}$ denotes a two-layer multilayer perceptron~\cite{SimCLR}, and we then apply $\ell_2$-normalization to obtain normalized prompt representations:
+\begin{equation}
+z_i^{x}=\frac{h_i^{x}}{\lVert h_i^{x}\rVert_2},\qquad
+z_i^{pt}=\frac{h_i^{pt}}{\lVert h_i^{pt}\rVert_2},\qquad
+z_i^{p}=\frac{h_i^{p}}{\lVert h_i^{p}\rVert_2}.
+\end{equation}
+
+\textbf{Global alignment.}
+To improve cross-modal retrieval consistency, we adopt symmetric InfoNCE~\cite{infoNCE} to align visual and prompt-enhanced representations:
+\begin{equation}
+\mathcal{L}_{x\rightarrow pt}
+=-\frac{1}{M}\sum_{i=1}^{M}
+\log
+\frac{
+\exp\left((z_i^{x})^{\top}z_i^{pt}\right)
+}{
+\sum_{j=1}^{M}\exp\left((z_i^{x})^{\top}z_j^{pt}\right)
+},
+\end{equation}
+\begin{equation}
+\mathcal{L}_{pt\rightarrow x}
+=-\frac{1}{M}\sum_{i=1}^{M}
+\log
+\frac{
+\exp\left((z_i^{pt})^{\top}z_i^{x}\right)
+}{
+\sum_{j=1}^{M}\exp\left((z_i^{pt})^{\top}z_j^{x}\right)
+},
+\end{equation}
+The global alignment loss is then formally defined as
+\begin{equation}
+\mathcal{L}_{\mathrm{global}}=\frac{1}{2}\left(\mathcal{L}_{x\rightarrow pt}+\mathcal{L}_{pt\rightarrow x}\right).
+\end{equation}
+
+\textbf{Local alignment.}
+To preserve the fine-grained guidance provided by the prompt, we further directly align the visual hash representation with the projected prompt feature:
+\begin{equation}
+\mathcal{L}_{x\rightarrow p}
+=-\frac{1}{M}\sum_{i=1}^{M}
+\log
+\frac{
+\exp\left((z_i^{x})^{\top}z_i^{p}\right)
+}{
+\sum_{j=1}^{M}\exp\left((z_i^{x})^{\top}z_j^{p}\right)
+},
+\end{equation}
+\begin{equation}
+\mathcal{L}_{p\rightarrow x}
+=-\frac{1}{M}\sum_{i=1}^{M}
+\log
+\frac{
+\exp\left((z_i^{p})^{\top}z_i^{x}\right)
+}{
+\sum_{j=1}^{M}\exp\left((z_i^{p})^{\top}z_j^{x}\right)
+},
+\end{equation}
+The local alignment loss is then formally defined as
+\begin{equation}
+\mathcal{L}_{\mathrm{local}}=\frac{1}{2}\left(\mathcal{L}_{x\rightarrow p}+\mathcal{L}_{p\rightarrow x}\right).
+\end{equation}
+
+
+\subsection{Cross-Modal Hash Learning}
+\label{sec:CMHL}
+
+The dual-level alignment objectives operate in the continuous representation space, while cross-modal retrieval is ultimately performed using the Hamming distance between discrete hash codes. Given the hash representations $h_i^{x}$ and $h_i^{pt}$, their codes are obtained as $\label{eq:binary_codes} b_i^{x}=\operatorname{sign}(h_i^{x}), b_i^{pt}=\operatorname{sign}(h_i^{pt}).$ As illustrated in Figure~\ref{fig:pchl}, point-wise binarization maps each representation to a binary code and does not explicitly preserve the pseudo-class relations among samples. We introduce a pseudo-class-wise hash loss guided by the pseudo-class similarities $S_{ij}$ estimated from visual concepts:
+\begin{equation}
+\label{eq:class}
+\mathcal{L}_{\mathrm{class}}
+=
+\frac{1}{M^{2}}
+\sum_{i=1}^{M}
+\sum_{j=1}^{M}
+\left[
+\frac{1}{2}
+\left(
+\frac{(h_i^{x})^{\top}h_j^{pt}}{K}
++1
+\right)
+-
+S_{ij}
+\right]^{2}.
+\end{equation}
+
+By matching the scaled cross-modal hash affinity to $S_{ij}$,
+$\mathcal{L}_{\mathrm{class}}$ encourages sample pairs with higher
+pseudo-class affinities to obtain more consistent representations and
+smaller Hamming distances. The overall joint training objective is formally defined as
+$
+\mathcal{L}_{\mathrm{total}}
+=
+\mathcal{L}_{\mathrm{local}}
++
+\mathcal{L}_{\mathrm{global}}
++
+\mathcal{L}_{\mathrm{class}}.
+$
+
+
+\begin{figure*}[t] \centering \includegraphics[width=\textwidth]{Figures/4.pdf} 
+\caption{Fair mAP comparison using the same VLM backbone, isolating method-level gains across four datasets.}
+\label{fig:hamming}
+\end{figure*}
+
+
+
+\begin{table*}[t]
+\centering
+\footnotesize
+
+\begin{minipage}[t]{0.475\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular*}{\linewidth}{
+@{\extracolsep{\fill}} c c c c c @{}
+}
+\hline
+\multirow{2}{*}{Method}
+& \multicolumn{2}{c}{I2T}
+& \multicolumn{2}{c}{T2I}
+\\
+\cline{2-3}
+\cline{4-5}
+
+& 16 bits
+& 32 bits
+& 16 bits
+& 32 bits
+\\
+\hline
+
+CIRH
+& 0.3132
+& 0.3261
+& 0.3316
+& 0.3437
+\\
+
+UCHSTM
+& 0.3432
+& 0.3618
+& 0.3682
+& 0.3772
+\\
+
+VTM-UCH
+& 0.3432
+& 0.3511
+& 0.3498
+& 0.3633
+\\
+
+ENHash
+& \underline{0.3631}
+& \underline{0.3791}
+& \underline{0.3832}
+& \underline{0.3991}
+\\
+
+\textbf{PEUCH}
+& \textbf{0.4667}
+& \textbf{0.4794}
+& \textbf{0.4844}
+& \textbf{0.4893}
+\\
+\hline
+\end{tabular*}
+
+\captionof{table}{NDCG@1000 results on MSCOCO.}
+\label{tab:ndcg@1000}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.475\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular*}{\linewidth}{
+@{\extracolsep{\fill}} c c c c c @{}
+}
+\hline
+\multirow{2}{*}{Variants}
+& \multicolumn{2}{c}{I2T}
+& \multicolumn{2}{c}{T2I}
+\\
+\cline{2-3}
+\cline{4-5}
+
+& 16 bits
+& 32 bits
+& 16 bits
+& 32 bits
+\\
+\hline
+
+PEUCH w/o PGFT
+& 0.6919
+& 0.7081
+& 0.7194
+& 0.7333
+\\
+
+PEUCH w/o SCMF
+& 0.7519
+& 0.7626
+& \underline{0.7736}
+& 0.7819
+\\
+
+PEUCH w/o DLAH
+& \underline{0.7612}
+& \underline{0.7701}
+& 0.7732
+& \underline{0.7873}
+\\
+
+PEUCH w/o PCHL
+& 0.7223
+& 0.7306
+& 0.7211
+& 0.7494
+\\
+
+\textbf{PEUCH}
+& \textbf{0.8066}
+& \textbf{0.8239}
+& \textbf{0.8136}
+& \textbf{0.8211}
+\\
+\hline
+\end{tabular*}
+
+\captionof{table}{Ablation results on MIRFLICKR25K.}
+\label{tab:3}
+\end{minipage}
+
+\end{table*}
+
+
+
+
+\section{Experiments}
+\subsection{Datasets}
+\textbf{(1) MIRFLICKR25K}~\cite{f25k} contains 25,000 Flickr image-text pairs across 24 multilabel categories. \textbf{(2) NUSWIDE}~\cite{nuswide} contains 269,648 pairs from 81 categories; after standard preprocessing, we retain 195,834 pairs from 21 categories. \textbf{(3) MSCOCO}~\cite{mscoco} contains 80 categories and 82,783 training images. Its multi-object scenes, overlapping labels, and diverse captions create fine-grained correspondence ambiguity. \textbf{(4) XMediaNet}~\cite{XMediaNet} contains 200 nonoverlapping categories, 40,000 images, and 40,000 texts from animal and artifact domains, testing intra-class consistency and related-class discrimination within a large and diverse semantic category space. Each dataset uses 5,000 training samples, 2,000 queries, and the remainder for retrieval to ensure a consistent cross-dataset evaluation protocol.
+
+\subsection{Baselines and Evaluation Metrics}
+We evaluate PEUCH on two cross-modal retrieval tasks: image-to-text retrieval (I2T) and text-to-image retrieval (T2I). We compare PEUCH with five representative UCMH baselines, including \textbf{UKD-SS}~\cite{UKD-SS}, \textbf{CIRH}~\cite{CIRH}, \textbf{UCHSTM}~\cite{UCHSTM}, \textbf{VTM-UCH}~\cite{VTM-UCH}, and \textbf{ENHash }~\cite{ENHash}. To assess retrieval performance, we report mean average precision \textbf{(mAP)}, precision-recall \textbf{(PR)} curves, and \textbf{NDCG@1000}.
+
+
+\subsection{Implementation Details}
+All models are implemented in PyTorch and optimized using SGD for 30 epochs with a batch size of $M=64$ on a single NVIDIA RTX 4090 GPU. The learning rates for the newly introduced layers and the CLIP backbone are set to $1\times10^{-5}$ and $1\times10^{-6}$, respectively. Text inputs are tokenized using BPE~\cite{BPE}. The CLIP backbone is instantiated as ViT-B/32. We set $L_u=2$, i.e., only the last two layers are fine-tuned in each modality branch.
+
+\subsection{Results and Analysis}
+
+\begin{itemize}
+    \item \textbf{Hamming ranking.}
+     Figure~\ref{fig:hamming} shows that PEUCH outperforms ENHash across code lengths and retrieval directions for all datasets. For 128-bit I2T retrieval on MIRFLICKR25K, PEUCH achieves 0.8519 mAP, exceeding ENHash's 0.7694 by 0.0825. The gap may arise because ENHash derives pseudo-labels from incremental cluster centers and uses them to identify errors. Ambiguous captions can affect both stages, whereas PEUCH mines image-relevant concepts for prompt-guided refinement.
+
+    \item \textbf{Hash lookup.}
+    As shown in Figure~\ref{fig:3}, PEUCH consistently maintains higher precision across most recall levels at 32 bits for both I2T and T2I. Among its variants, PEUCH w/o Prompt-Guided Fine-Tuning (PGFT) shows the largest precision drop, confirming that prompt-guided fine-tuning is particularly important for learning binary codes that better separate relevant from irrelevant items.
+
+    \item \textbf{Performance under complex textual semantics.}
+    MSCOCO contains 80 categories, multi-label overlap, and captions with retrieval-irrelevant details. Table~\ref{tab:ndcg@1000} confirms that PEUCH performs best throughout. At 32 bits, its I2T NDCG@1000 reaches 0.4794, exceeding ENHash's 0.3791 by 0.1003. This gain shows that pseudo-label-guided prompt refinement filters caption noise and preserves category relevance for accurate ranking.
+\end{itemize}
+
+
+\begin{figure*}[t] \centering \includegraphics[width=\textwidth]{Figures/5.pdf} 
+\caption{Fair PR comparison using the same VLM backbone, isolating method-level gains across four datasets at 32 bits.}
+\label{fig:3} \end{figure*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+
+\begin{minipage}[t]{0.475\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular*}{\linewidth}{
+@{\extracolsep{\fill}} l c c c c @{}
+}
+\toprule
+Method
+& 0\%
+& 20\%
+& 50\%
+& 70\%
+\\
+\midrule
+
+
+
+UCHSTM
+& 0.7124
+& 0.7091
+& 0.6798
+& 0.6281
+\\
+
+VTM-UCH
+& 0.7503
+& \underline{0.7299}
+& \underline{0.7189}
+& 0.6191
+\\
+
+ENHash
+& 0.7318
+& 0.7227
+& 0.7122
+& \underline{0.6721}
+\\
+
+PEUCH w/o SCMF
+& \underline{0.7697}
+& 0.7081
+& 0.6619
+& 0.6233
+\\
+
+
+\textbf{PEUCH}
+& \textbf{0.8393}
+& \textbf{0.7881}
+& \textbf{0.7542}
+& \textbf{0.7319}
+\\
+\bottomrule
+\end{tabular*}
+
+\captionof{table}{Robustness to textual noise on MIRFLICKR25K.}
+\label{tab:noisy}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.475\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular*}{\linewidth}{
+@{\extracolsep{\fill}} l c c c c @{}
+}
+\toprule
+Method
+& FLOPs
+& Params
+& Train. Time
+& Enc. Time
+\\
+\midrule
+
+
+UCHSTM
+& 5.24G
+& \underline{147.31M}
+& \textbf{1.41h}
+& \textbf{21.87ms}
+\\
+
+VTM-UCH
+& \textbf{5.18G}
+& \textbf{147.27M}
+& 1.82h
+& 23.41ms
+\\
+
+ENHash
+& 5.25G
+& 148.29M
+& \underline{1.43h}
+& \underline{22.29ms}
+\\
+
+PEUCH w/o PGFT
+& \underline{5.23G}
+& 148.13M
+& 1.49h
+& 22.76ms
+\\
+
+PEUCH
+& 5.52G
+& 148.51M
+& 1.52h
+& 23.09ms
+\\
+\bottomrule
+\end{tabular*}
+
+\captionof{table}{Computational efficiency on MIRFLICKR25K.}
+\label{tab:efficiency}
+\end{minipage}
+
+\end{table*}
+
+
+\subsection{Ablation Experiments}
+Table~\ref{tab:3} evaluates four PEUCH components.
+\textbf{(1) PEUCH w/o PGFT} removes
+\textbf{p}rompt-\textbf{g}uided
+\textbf{f}ine-\textbf{t}uning, causing the largest accuracy
+drop and identifying PGFT as the main driver.
+\textbf{(2) PEUCH w/o SCMF} replaces
+\textbf{s}elective \textbf{c}ross-\textbf{m}odal
+\textbf{f}usion with concatenation and projection. SCMF
+provides modest clean-data gains and robustness to corrupted
+captions. \textbf{(3) PEUCH w/o DLAH} removes
+\textbf{d}ual-\textbf{l}evel \textbf{a}lignment
+\textbf{h}ashing, weakening cross-level consistency.
+\textbf{(4) PEUCH w/o PCHL} removes
+\textbf{p}seudo-\textbf{c}lass-wise \textbf{h}ash
+\textbf{l}earning, weakening pseudo-class compactness and
+separation. Overall, PGFT and PCHL drive clean-data accuracy,
+while SCMF and DLAH improve robustness and alignment.
+
+Removing PGFT causes the largest degradation, with 16 bits I2T mAP dropping by 0.1147 from 0.8066 to 0.6919. PCHL yields the second-largest decline, confirming its role in transferring pseudo-class relationships into hash optimization. Removing SCMF or DLAH causes smaller decreases, reflecting their complementary roles in fusion and alignment. Overall, the dominant gains stem from the proposed PGFT and PCHL designs, while established fusion and alignment techniques contribute only marginal improvements.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{Figures/6.pdf}
+  \caption{t-SNE visualization of PEUCH and its variants.}
+  \label{fig:tsne}
+\end{figure}
+
+\subsection{Robustness under Textual Noise}
+Although SCMF provides modest gains under clean conditions, it improves noise robustness. We evaluate PEUCH on 64-bit I2T retrieval under textual noise. Table~\ref{tab:noisy} shows that PEUCH achieves the highest mAP at every corruption level and undergoes less overall degradation as corruption intensifies than \textbf{PEUCH w/o SCMF}. This robustness arises from SCMF filtering, confidence-based concept selection, and refreshed pseudo-labels, which suppress unreliable semantics.
+
+\subsection{Computational Complexity and Efficiency}
+Table~\ref{tab:efficiency} compares FLOPs, parameters, 30-epoch training, and 64-bit encoding. PEUCH uses 5.52G FLOPs and 148.51M parameters, trains in 1.52h, and encodes in 23.09ms, comparable to baselines. Because cross-modal hashing performs encoding offline, all methods take roughly 22ms, with little effect on online retrieval. SCMF filtering scales linearly, while prompt refinement and pseudo-label mining add moderate overhead, preserving the accuracy-efficiency trade-off.
+ 
+
+\subsection{t-SNE Visualization}
+Figure~\ref{fig:tsne} uses t-SNE~\cite{tsne} to compare the 64-bit hash representations of PEUCH and its variants without PGFT / PCHL across eight classes. PEUCH forms tighter clusters, clearer boundaries, and greater cross-modal overlap, suggesting that PGFT and PCHL improve representation quality on XMediaNet. Further details and experiments are provided in the supplementary material.
+
+
+\section{Conclusions}
+We propose \textbf{P}rompt-\textbf{E}nhanced \textbf{U}nsupervised \textbf{C}ross-Modal \textbf{H}ashing \textbf{(PEUCH)}, which jointly addresses feature learning and hash learning without manual labels. During feature representation learning, PEUCH mines visually grounded concepts from paired data to construct pseudo-label-guided prompts and refine later encoder layers. During discrete hash learning, it incorporates pseudo-class relations into a pseudo-class-wise hash loss, promoting compact binary codes.
+
+\bibliography{aaai2027}
+
+% Check whether the conference requires a reproducibility checklist to be included in the paper.
+% If so, you can uncomment the following line and ajust the path to include it.
+% \input{ReproducibilityChecklist.tex}
+
+\end{document}
